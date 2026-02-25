@@ -1,55 +1,86 @@
+import React, { useState } from 'react';
+import { Text, View, StyleSheet, TextInput, TouchableOpacity, Alert } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { StyleSheet, Text, View, TextInput, Button} from 'react-native';
+export default function App() {
+  const [text, setText] = useState('');
 
-export default function app() {
+  // Função para salvar os dados
+  const saveData = async () => {
+    try {
+      await AsyncStorage.setItem('@meu_dado', text);
+      Alert.alert('Sucesso', 'Informações salvas com sucesso!');
+    } catch (e) {
+      Alert.alert('Erro', 'Falha ao salvar os dados.');
+    }
+  };
+
   return (
     <View style={styles.container}>
-     <Text style={styles.texto}> Escreva sua palavra favorita Abaixo </Text>
+      <Text style={styles.label}>LOGIN:</Text>
+      
+      <TextInput
+        style={styles.input}
+        placeholder="Nome e Sobrenome"
+        onChangeText={setText}
+        value={text}/>
+
+<TextInput
+        style={styles.input}
+        placeholder="Senha"
+        onChangeText={setText}
+        value={text}/>
 
 
-     <TextInput style={styles.input}
-    placeholder="Digite aqui!"
-    />
+      <TouchableOpacity style={styles.button} onPress={saveData}>
+        <Text style={styles.buttonText}>Vamo fii do bil</Text>
+      </TouchableOpacity>
 
-    <Button title= "Salvar"></Button>
-
- <View style={styles.footer}>
-        <Text style={styles.footerText}> 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67 67</Text>
+      <View style={styles.footer}>
+        <Text style={styles.footerText}>67 67 67 67 67 67 67 67</Text>
       </View>
-    </View>
 
+    </View>
   );
-} 
+}
 
 const styles = StyleSheet.create({
-  texto:{
-    fontSize: 25,
-    color: '#cafaf7',
-    marginBottom: 20,
-    backgroundColor: "rgba(43, 57, 120, 0.5)",
-    borderRadius: 100,
-    textAlign: "center"
-  },
-
-  container:{
+  container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#36bbe3"
+    justifyContent: 'center',
+    padding: 20,
+    backgroundColor: '#191970',
+  },
+  label: {
+    fontSize: 18,
+    marginBottom: 10,
+    fontWeight: 'bold',
+  },
+  input: {
+    backgroundColor: '#fff',
+    padding: 15,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ddd',
+    marginBottom: 20,
+  },
+  button: {
+    backgroundColor: '#007AFF',
+    padding: 18,
+    borderRadius: 10,
+    alignItems: 'center',
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold',
+    fontSize: 16,
   },
 
-  input:{
-    backgroundColor: "#2b3978",
-    color: "#cafaf7",
-    textAlign: "center",
-    width:"80%",
-    borderRadius: 100,
-    height: 40,
-    marginBottom: 20
-
-  },
-
- footer: {
+  footer: {
     position: 'absolute',
     bottom: 0,
     width: '100%',
@@ -61,5 +92,4 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 14
   }
-
 });
